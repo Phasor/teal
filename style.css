@@ -73,3 +73,134 @@ html, body {
   border-radius: 50%;
   transform: translate(-50%, -50%);
 }
+
+/* ── Stat bars ── */
+#stat-bars {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-label {
+  font-family: 'Courier New', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: rgba(212, 201, 168, 0.6);
+  width: 14px;
+}
+
+.stat-track {
+  width: 140px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.1s linear, background-color 0.4s ease;
+}
+
+#hud-health-fill  { background-color: #3dba6e; width: 100%; }
+#hud-stamina-fill { background-color: #26c6da; width: 100%; }
+#hud-hunger-fill  { background-color: #e09020; width: 100%; }
+
+/* ── Inventory ── */
+#hud-inventory {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  gap: 6px;
+}
+
+.inv-slot {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(212, 201, 168, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Courier New', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.05em;
+  color: rgba(212, 201, 168, 0.5);
+}
+
+.inv-slot.filled {
+  border-color: rgba(212, 201, 168, 0.7);
+  color: #d4c9a8;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ── Interaction prompt ── */
+#hud-interact {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Courier New', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: #d4c9a8;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 0.35em 0.8em;
+  border: 1px solid rgba(212, 201, 168, 0.2);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#hud-interact:empty { display: none; }
+
+/* ── Death screen ── */
+#death-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.82);
+  font-family: 'Courier New', monospace;
+  z-index: 20;
+}
+
+#death-screen.hidden { display: none; }
+
+.death-content { text-align: center; }
+
+.death-content h2 {
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: #d94040;
+  letter-spacing: 0.3em;
+  margin-bottom: 1.5rem;
+}
+
+.death-content button {
+  background: none;
+  border: 1px solid rgba(212, 201, 168, 0.4);
+  color: #d4c9a8;
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  padding: 0.6em 1.5em;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.death-content button:hover {
+  border-color: #5ecfbf;
+  color: #5ecfbf;
+}

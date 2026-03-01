@@ -15,9 +15,40 @@
       </div>
     </div>
 
-    <!-- Minimal HUD: crosshair -->
+    <!-- Minimal HUD: crosshair + stat bars -->
     <div id="hud">
       <div id="crosshair"></div>
+      <div id="stat-bars">
+        <div class="stat-row">
+          <span class="stat-label">HP</span>
+          <div class="stat-track"><div class="stat-fill" id="hud-health-fill"></div></div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">ST</span>
+          <div class="stat-track"><div class="stat-fill" id="hud-stamina-fill"></div></div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">HU</span>
+          <div class="stat-track"><div class="stat-fill" id="hud-hunger-fill"></div></div>
+        </div>
+      </div>
+
+      <div id="hud-inventory">
+        <div class="inv-slot" id="hud-inv-0"></div>
+        <div class="inv-slot" id="hud-inv-1"></div>
+        <div class="inv-slot" id="hud-inv-2"></div>
+        <div class="inv-slot" id="hud-inv-3"></div>
+      </div>
+
+      <div id="hud-interact"></div>
+    </div>
+
+    <!-- Death screen -->
+    <div id="death-screen" class="hidden">
+      <div class="death-content">
+        <h2>YOU DIED</h2>
+        <button onclick="location.reload()">TRY AGAIN</button>
+      </div>
     </div>
 
     <canvas id="game-canvas"></canvas>
