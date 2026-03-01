@@ -2,6 +2,7 @@ import { Game } from './Game.js';
 import { World } from './world/World.js';
 import { PlayerController } from './player/PlayerController.js';
 import { DayNightCycle } from './systems/DayNightCycle.js';
+import { NPCManager } from './npcs/NPCManager.js';
 
 // ── Bootstrap ────────────────────────────────────────────────────────────────
 
@@ -23,15 +24,23 @@ const player = new PlayerController(
 // ── Day / Night ───────────────────────────────────────────────────────────────
 
 const dayNight = new DayNightCycle(world.atmosphere, {
-  startTime: 0.35,       // start at ~8 AM
-  realSecondsPerDay: 120, // 1 full day = 2 real minutes (fast for testing; raise to 1440 for realism)
+  startTime: 0.35,         // start at ~8 AM
+  realSecondsPerDay: 3600, // 1 full day = 60 real minutes (30 min day, 30 min night)
 });
+
+// ── NPCs ──────────────────────────────────────────────────────────────────────
+
+const npcs = new NPCManager(game.scene);
+// PlayerController holds a reference to world.collisionMeshes, so pushing here
+// means NPC hit-boxes are picked up automatically on the next raycast.
+npcs.collisionMeshes.forEach(m => world.collisionMeshes.push(m));
 
 // ── Register systems with the game loop ──────────────────────────────────────
 // Systems are updated in this order every frame:
 
 game.addSystem(player);   // player.update(delta, elapsed)
 game.addSystem(dayNight); // dayNight.update(delta, elapsed)
+game.addSystem(npcs);     // npcs.update(delta, elapsed)
 
 // ── Start ────────────────────────────────────────────────────────────────────
 
