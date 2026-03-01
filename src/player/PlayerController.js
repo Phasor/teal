@@ -31,14 +31,16 @@ export class PlayerController {
     this.PLAYER_RADIUS = 0.35;  // for wall collision probe distance
 
     // ── Speed ─────────────────────────────────────────────────────────────────
-    this.WALK_SPEED   = 4.0;    // m/s
-    this.SPRINT_SPEED = 9.0;    // m/s
-    this.CROUCH_SPEED = 1.8;    // m/s
+    this.WALK_SPEED   = 2.8;    // m/s  (cautious / sneaky)
+    this.RUN_SPEED    = 5.5;    // m/s  (default jogging pace)
+    this.SPRINT_SPEED = 9.0;    // m/s  (Shift – full sprint)
+    this.CROUCH_SPEED = 1.5;    // m/s
 
     // ── Physics ───────────────────────────────────────────────────────────────
-    this.GRAVITY      = -18;    // m/s²
-    this._velocityY   = 0;
-    this._onGround    = false;
+    this.GRAVITY       = -18;   // m/s²
+    this.JUMP_VELOCITY =  7.5;  // m/s  → reaches ~2.3 m apex
+    this._velocityY    = 0;
+    this._onGround     = false;
 
     // ── Scene hierarchy ───────────────────────────────────────────────────────
     this.playerBody = new THREE.Object3D();
@@ -58,7 +60,7 @@ export class PlayerController {
     // ── Input state ───────────────────────────────────────────────────────────
     this._keys = {
       forward: false, back: false, left: false, right: false,
-      sprint: false, crouch: false,
+      sprint: false, crouch: false, walk: false,
     };
     this._mouseSensitivity = 0.0018; // radians per pixel
 
@@ -152,7 +154,8 @@ export class PlayerController {
     const k = this._keys;
     const speed = k.crouch ? this.CROUCH_SPEED
                 : k.sprint  ? this.SPRINT_SPEED
-                :             this.WALK_SPEED;
+                : k.walk    ? this.WALK_SPEED
+                :             this.RUN_SPEED;
 
     // Flat forward = camera forward projected to XZ plane
     this.camera.getWorldDirection(this._flatFwd);
@@ -275,6 +278,13 @@ export class PlayerController {
       case 'KeyD': case 'ArrowRight': this._keys.right   = down; break;
       case 'ShiftLeft': case 'ShiftRight': this._keys.sprint = down; break;
       case 'ControlLeft': case 'KeyC':     this._keys.crouch = down; break;
+      case 'AltLeft':  case 'AltRight':    this._keys.walk   = down; break;
+      case 'Space':
+        if (down && this._onGround && !this._keys.crouch) {
+          this._velocityY = this.JUMP_VELOCITY;
+          this._onGround  = false;
+        }
+        break;
     }
   }
 }

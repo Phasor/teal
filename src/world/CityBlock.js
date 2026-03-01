@@ -54,11 +54,12 @@ export class CityBlock {
   }
 
   _addGround() {
-    // Main ground plane: 120m × 120m
-    const geo = new THREE.PlaneGeometry(120, 120);
+    // Main ground plane: 250m × 200m, shifted south to z=–40 centre → covers z=–140 to z=+60
+    const geo = new THREE.PlaneGeometry(250, 200);
     const mat = new THREE.MeshLambertMaterial({ color: GROUND_COLOR });
     const mesh = new THREE.Mesh(geo, mat);
     mesh.rotation.x = -Math.PI / 2;
+    mesh.position.set(0, 0, -40);
     mesh.receiveShadow = true;
     mesh.name = 'ground';
     this.scene.add(mesh);
@@ -66,14 +67,14 @@ export class CityBlock {
 
     // Road markings: two crossing roads (visual only, no collision needed)
     const roadMat = new THREE.MeshLambertMaterial({ color: ROAD_COLOR });
-    const roadH = new THREE.Mesh(new THREE.PlaneGeometry(120, 10), roadMat);
+    const roadH = new THREE.Mesh(new THREE.PlaneGeometry(250, 10), roadMat);
     roadH.rotation.x = -Math.PI / 2;
-    roadH.position.y = 0.01;
+    roadH.position.set(0, 0.01, -40);
     this.scene.add(roadH);
 
-    const roadV = new THREE.Mesh(new THREE.PlaneGeometry(10, 120), roadMat);
+    const roadV = new THREE.Mesh(new THREE.PlaneGeometry(10, 200), roadMat);
     roadV.rotation.x = -Math.PI / 2;
-    roadV.position.y = 0.01;
+    roadV.position.set(0, 0.01, -40);
     this.scene.add(roadV);
   }
 
@@ -102,10 +103,23 @@ export class CityBlock {
       [ 40, -20, 10, 12,  9],
       [ 42,   0, 10, 10, 14],
       [ 40,  20,  8, 12, 11],
+
+      // South extension (z = –70 to –130)
+      [-28,  -75, 12, 10, 14],
+      [-10,  -80,  8, 12,  9],
+      [ 12,  -78, 14,  8, 16],
+      [ 30,  -72, 10, 10, 11],
+      [-35, -110, 10, 14,  8],
+      [ -8, -108, 12,  8, 20],
+      [ 14, -112,  8, 10, 13],
+      [ 34, -100,  8, 12,  7],
     ];
 
     layout.forEach(([cx, cz, w, d, h], i) => {
-      const colorIndex = Math.floor(seededRand(i * 7.3) * BUILDING_COLORS.length);
+      // Seed offset of 20 for the south-extension buildings (indices 14–21)
+      // keeps their colours varied relative to the original 14 buildings
+      const seedIndex = i < 14 ? i : i + 20;
+      const colorIndex = Math.floor(seededRand(seedIndex * 7.3) * BUILDING_COLORS.length);
       const color = BUILDING_COLORS[colorIndex];
 
       const geo = new THREE.BoxGeometry(w, h, d);
@@ -119,16 +133,16 @@ export class CityBlock {
       this.collisionMeshes.push(mesh);
 
       // Rooftop detail: small box (water tank / AC unit look)
-      if (seededRand(i * 3.1) > 0.4) {
-        const rw = 2 + seededRand(i * 5) * 3;
-        const rh = 1.5 + seededRand(i * 6) * 2;
-        const rd = 2 + seededRand(i * 4) * 2;
+      if (seededRand(seedIndex * 3.1) > 0.4) {
+        const rw = 2 + seededRand(seedIndex * 5) * 3;
+        const rh = 1.5 + seededRand(seedIndex * 6) * 2;
+        const rd = 2 + seededRand(seedIndex * 4) * 2;
         const roofGeo = new THREE.BoxGeometry(rw, rh, rd);
         const roofMesh = new THREE.Mesh(roofGeo, mat);
         roofMesh.position.set(
-          cx + (seededRand(i) - 0.5) * (w * 0.5),
+          cx + (seededRand(seedIndex) - 0.5) * (w * 0.5),
           h + rh / 2,
-          cz + (seededRand(i * 2) - 0.5) * (d * 0.5),
+          cz + (seededRand(seedIndex * 2) - 0.5) * (d * 0.5),
         );
         roofMesh.castShadow = true;
         this.scene.add(roofMesh);

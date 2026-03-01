@@ -31,7 +31,7 @@ export class Game {
       75,                                          // fov
       window.innerWidth / window.innerHeight,      // aspect
       0.05,                                        // near (small for tight interiors)
-      400,                                         // far
+      600,                                         // far
     );
 
     // ── Systems registered for update ─────────────────────────────────────────

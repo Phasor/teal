@@ -65,9 +65,11 @@ const dayNight = new DayNightCycle(world.atmosphere, {
 | `STAND_HEIGHT` | 1.7 m | Eye height standing |
 | `CROUCH_HEIGHT` | 0.9 m | Eye height crouching |
 | `PLAYER_RADIUS` | 0.35 m | Wall probe distance |
-| `WALK_SPEED` | 4.0 m/s | |
+| `WALK_SPEED` | 2.8 m/s | Alt held (cautious) |
+| `RUN_SPEED` | 5.5 m/s | Default movement |
 | `SPRINT_SPEED` | 9.0 m/s | Shift held |
-| `CROUCH_SPEED` | 1.8 m/s | Ctrl or C held |
+| `CROUCH_SPEED` | 1.5 m/s | Ctrl or C held |
+| `JUMP_VELOCITY` | 7.5 m/s | Space (on ground only) |
 | `GRAVITY` | −18 m/s² | |
 | `_mouseSensitivity` | 0.0018 rad/px | |
 
